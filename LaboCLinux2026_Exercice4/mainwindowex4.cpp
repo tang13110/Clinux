@@ -197,31 +197,42 @@ void MainWindowEx4::on_pushButtonDemarrerTraitements_clicked()
 void MainWindowEx4::on_pushButtonVider_clicked()
 {
   fprintf(stderr,"Clic sur le bouton Vider\n");
-  // TO DO
+  setGroupe1("");
+  setGroupe2("");
+  setGroupe3("");
+  ui->lineEditResultat1->clear();
+  ui->lineEditResultat2->clear();
+  ui->lineEditResultat3->clear();
 }
 
 void MainWindowEx4::on_pushButtonQuitter_clicked()
 {
   fprintf(stderr,"Clic sur le bouton Quitter\n");
+  on_pushButtonAnnuler1_clicked();
+  on_pushButtonAnnuler2_clicked();
+  on_pushButtonAnnuler3_clicked();
   exit(0);
 }
 
 void MainWindowEx4::on_pushButtonAnnuler1_clicked()
 {
-  fprintf(stderr,"Clic sur le bouton Annuler1\n");
-  // TO DO
+  //fprintf(stderr,"Clic sur le bouton Annuler1\n");
+  //printf("pid du fils1 que je vais tuer : %d\n", idFils1);
+  kill(idFils1, SIGUSR1);
 }
 
 void MainWindowEx4::on_pushButtonAnnuler2_clicked()
 {
-  fprintf(stderr,"Clic sur le bouton Annuler2\n");
-  // TO DO
+  //fprintf(stderr,"Clic sur le bouton Annuler2\n");
+  //printf("pid du fils1 que je vais tuer : %d\n", idFils2);
+  kill(idFils2, SIGUSR1);
 }
 
 void MainWindowEx4::on_pushButtonAnnuler3_clicked()
 {
-  fprintf(stderr,"Clic sur le bouton Annuler3\n");
-  // TO DO
+  //fprintf(stderr,"Clic sur le bouton Annuler3\n");
+  //printf("pid du fils1 que je vais tuer : %d\n", idFils3);
+  kill(idFils3, SIGUSR1);
 }
 
 void MainWindowEx4::on_pushButtonAnnulerTous_clicked()

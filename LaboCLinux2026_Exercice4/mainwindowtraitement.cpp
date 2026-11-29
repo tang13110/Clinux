@@ -13,7 +13,7 @@ MYSQL_RES  *resultat;
 MYSQL_ROW  tuple;
 
 void handlerSIGALRM(int sig);
-// TO DO : HandlerSIGUSR1
+void HandlerSIGUSR1(int sig);
 
 int  compteur = 0;
 
@@ -44,7 +44,12 @@ MainWindowTraitement::MainWindowTraitement(QWidget *parent):QMainWindow(parent),
   sigaction(SIGALRM,&A,NULL);
 
   // armement de SIGUSR1
-  // TO DO
+  fprintf(stderr,"(Traitement %d) Armement du signal SIGUSR1\n",getpid());
+  struct sigaction B;
+  B.sa_handler = HandlerSIGUSR1;
+  B.sa_flags = 0;
+  sigemptyset(&B.sa_mask);
+  sigaction(SIGUSR1,&B,NULL);
 
   // Demande d'envoi de SIGALRM dans 1 seconde
   alarm(1); 
@@ -90,7 +95,7 @@ void MainWindowTraitement::setDejaTraites(int nb)
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////
 void handlerSIGALRM(int sig)
 {
-  fprintf(stderr,"(Traitement %d) Reception du signal SIGALRM (%d)\n",getpid(),sig);
+  fprintf(stderr,"(Traitement %d) Reception du signal SIGALRM (%d)\n",getpid(),sig); //le int retourne le num du signal
   if ((tuple = mysql_fetch_row(resultat)) == NULL) 
     exit(compteur);
 
@@ -99,7 +104,12 @@ void handlerSIGALRM(int sig)
   w->setEtudiantTraite(tuple[1]);  // !!! HandlerSIGALRM n'est pas une méthode membre de
   w->setDejaTraites(compteur);     // !!! la classe MainWindowTraitement, d'ou le w->... !!!! ICI !!!!
                                   //SOLUTION PROBLEME !!!!
-  alarm(1);
+  alarm(1); //permet de faire une boucle du nombre d'élèves dans le groupe.
 }
 
-//TO DO : HandlerSIGUSR1
+void HandlerSIGUSR1(int sig){
+  // fprintf(stderr,"(Traitement %d) Reception du signal SIGUSR1 (%d)\n",getpid(),sig);
+  // printf("Arrêt de traitement.\n");
+  // printf("nombre d'étudiant compté maintenant : %d\n", compteur);
+  exit(compteur);
+}
